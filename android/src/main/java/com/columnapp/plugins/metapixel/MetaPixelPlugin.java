@@ -9,10 +9,15 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 @CapacitorPlugin(name = "MetaPixel")
 public class MetaPixelPlugin extends Plugin {
 
-    private MetaPixel implementation = new MetaPixel();
+    private MetaPixel implementation;
+
+    @Override
+    public void load() {
+        implementation = new MetaPixel(getContext());
+    }
 
     @PluginMethod
-    public void getAnonymousID(PluginCall call) throws NoSuchMethodException {
+    public void getAnonymousID(PluginCall call) {
         JSObject ret = new JSObject();
         ret.put("value", implementation.getAnonymousID());
         call.resolve(ret);
