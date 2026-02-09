@@ -1,10 +1,16 @@
 package com.columnapp.plugins.metapixel;
 
-import android.util.Log;
+import android.content.Context;
 import com.facebook.appevents.AppEventsLogger;
 
 public class MetaPixel {
-    public String getAnonymousID() throws NoSuchMethodException {
-        throw new NoSuchMethodException("Method not implemented");
+    private final Context context;
+
+    public MetaPixel(Context context) {
+        this.context = context.getApplicationContext();
+    }
+
+    public String getAnonymousID() {
+        return AppEventsLogger.getAnonymousAppDeviceGUID(context);
     }
 }
